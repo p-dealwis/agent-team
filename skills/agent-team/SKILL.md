@@ -123,12 +123,13 @@ can't act until it resets. Anything that wakes the run must be armed **before** 
    > usage limit (its last step was cut off, or a delegated job never reported back)
    > and the limit has reset, resume it as the agent-team skill's "On resume" says. If
    > it is progressing, waiting on running subagents, or finished, do nothing and
-   > reply in one line.
+   > send no text.
 
    Record the job ID in the handover file. It fires only while the session is idle, so
    it never interrupts work. While the limit lasts its fires fail harmlessly, and the
    first fire after the reset resumes the run (at most 20 minutes late). An idle fire
-   costs one short turn.
+   costs one short turn and writes nothing: a fire that finds nothing new sends no
+   text, so the user's view holds only real changes.
 
 ### When a limit shows up
 
