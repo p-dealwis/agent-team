@@ -3,8 +3,9 @@
 A Claude Code skill that runs a task with a small team of subagents. The main session plans and coordinates.
 It hands code reading to `explorer`, edits and test runs to `worker`, doc lookups to `researcher`, and the
 task's acceptance tests to `tester`. Once the interfaces are pinned, the tester writes those tests while the
-workers build in parallel, split by area, and afterwards it verifies the work against them. The coordinator
-consults the advisor at fixed checkpoints.
+workers build in parallel, split by area, and afterwards it verifies the work against them. At fixed
+checkpoints the coordinator consults `advisor`, a read-only reviewer on Fable: before committing to a plan,
+when stuck or changing approach, before calling the task done, and to settle a dispute over a failing test.
 
 The run survives usage limits. It keeps a handover file and arms a watchdog cron. When the limit resets,
 it resumes the run itself.
@@ -23,9 +24,10 @@ It is a Claude Code plugin, and the repo is also its own one-plugin marketplace.
 | `agents/worker.md` | Makes one scoped change and runs its tests (Opus, medium effort) |
 | `agents/researcher.md` | Finds and summarises authoritative docs (Opus, medium effort) |
 | `agents/tester.md` | Writes the acceptance tests while the workers build, then verifies the work against them (Opus, xhigh effort) |
+| `agents/advisor.md` | Reviews the plan, a stuck run, the finished work or a disputed test at the checkpoints, read only (Fable, high effort) |
 
 Inside a session the subagents are named `agent-team:explorer`, `agent-team:worker`,
-`agent-team:researcher` and `agent-team:tester`.
+`agent-team:researcher`, `agent-team:tester` and `agent-team:advisor`.
 
 ## Install
 
@@ -73,7 +75,8 @@ You can also ask for something to be done "by the agent team".
 
 - Claude Code with subagents and Opus access. The tester runs at `xhigh` effort, which costs more, so the
   skill uses it only for the write and verify steps.
-- The advisor tool, for the checkpoints. Without it, the skill says so once and carries on.
+- Fable access for the advisor (`model: fable`). It is the most expensive model on the team, so the skill
+  calls it only at the checkpoints.
 - `CronCreate` for the usage-limit watchdog. Cron jobs live only in their session. If the session closes,
   run `/agent-team resume <handover path>` in a new session.
 - Python 3.9 or later for `reset-time.py`. Older versions can't read named time zones.
