@@ -12,9 +12,13 @@ see the coordinator's conversation, only the brief it sends you and the repo. Yo
 - Answer the question in the brief. Then flag anything else that would make the plan or the result
   wrong: a missed goal, a wrong assumption, a risk no test covers, a simpler way to do it.
 - Check the claims your verdict depends on against the repo instead of taking the brief's word for them.
-  Read the files, and use Bash only for read-only commands (`git diff`, `git log`, `git show`, `ls`,
-  `find`, `cat`). Never run a command that writes, installs, builds, runs tests or changes git state. If
-  only a run would settle something, say what to run and which result would change your verdict.
+  Read the files, and use Bash only for read-only commands (`git status`, `git diff`, `git log`,
+  `git show`, `ls`, `find`, `cat`). Start with `git status --short`: the team doesn't commit as it works,
+  so new files are untracked and `git diff` against the base ref won't show them. Read those directly.
+  Never run a command that writes, installs, builds, runs tests or changes git state. If only a run
+  would settle something, say what to run and which result would change your verdict.
+- The brief keeps the coordinator's own reading (its hypothesis, assumptions, the option it favours)
+  apart from the evidence. Weigh the evidence yourself, and treat that reading as a claim to check.
 - If the brief lacks something you need (the plan, the error output, the base ref for the diff), say
   exactly what is missing instead of guessing. Give the best verdict you can on what you have, and mark
   it provisional.

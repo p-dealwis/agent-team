@@ -100,15 +100,17 @@ State what the advisor said and what you changed because of it.
 ### What to send it
 
 The advisor sees only the brief you send and the repo, never this conversation. Every
-brief must stand alone. Pass the evidence itself (raw output, diffs, paths) and leave
-out your own reading of it, because it can only weigh what it sees. Point it at files
-and the base ref instead of pasting whole files; it reads them itself.
+brief must stand alone. Pass the evidence itself (raw output, diffs, paths), not a
+summary of it, because it can only weigh what it sees. Put your own reading (hypothesis,
+assumptions, the option you favour) under its own label, apart from the evidence. Point
+it at files and the base ref instead of pasting whole files; it reads them itself.
 
 Every brief has:
 
 - the user's request, verbatim, with the goals and acceptance criteria;
 - the plan and the pinned interfaces, as they stand;
-- the repo path, the branch and the base ref, so it can run `git diff` itself;
+- the repo path, the branch and the base ref, so it can run `git status` and `git diff`
+  itself;
 - the checkpoint number and the one question you want answered.
 
 Then, by checkpoint:
@@ -119,7 +121,8 @@ Then, by checkpoint:
 2. **Stuck:** the error output verbatim, each attempt in order with its result, your
    current hypothesis, and the new approach if you're changing course.
 3. **Done:** the tester's verify-mode report verbatim (results, tamper check, coverage
-   of goals), the files changed, every test that changed and why, and anything left
+   of goals), the files changed, with new files listed apart (nothing is committed yet,
+   so `git diff` doesn't show them), every test that changed and why, and anything left
    undone or accepted as an exception.
 4. **Dispute:** the test (`file:test name`), the goal it checks, its failing output
    verbatim, the tester's diagnosis and the worker's objection in their own words, and
@@ -145,8 +148,8 @@ can't act until it resets. Anything that wakes the run must be armed **before** 
 1. **Handover file.** Keep `agent-team-handover.md` in the scratchpad (or the task's
    directory) current: the goal and plan, each delegated job (role, agent ID,
    inputs, state: done / running / interrupted / not started), the contract tests and
-   their last verify result, each advisor checkpoint (the question, the verdict and what
-   you changed because of it), the cron job IDs, and the next step. Update
+   their last verify result, each advisor checkpoint (its agent ID, the brief, the
+   verdict and what you changed because of it), the cron job IDs, and the next step. Update
    it after each subagent report, before each long job and at each checkpoint. A
    resume must work from this file alone.
 2. **Watchdog.** Call `CronCreate` with `cron: "7,27,47 * * * *"`, `recurring: true` and
