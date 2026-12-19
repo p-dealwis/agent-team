@@ -1,6 +1,6 @@
 ---
 name: agent-team
-description: Run a task with the agent-team setup - the main session plans and coordinates on high effort, delegates code reading to the explorer subagent, edits and tests to the worker subagent, doc lookups to the researcher subagent, and the task's acceptance tests to the tester subagent (Opus, xhigh), which writes them while the workers build in parallel and verifies the work against them after, and consults the advisor at fixed checkpoints. It survives usage limits: it keeps a handover file, arms a watchdog, and resumes the run itself after the limit resets. Use when the user says "agent-team", "/agent-team", or asks for something to be done "by the agent team", or to resume an agent-team run from its handover file.
+description: Run a task with the agent-team setup - the main session plans and coordinates on high effort, delegates code reading to the explorer subagent, edits and tests to the worker subagent, doc lookups to the researcher subagent, and the task's acceptance tests to the tester subagent (Opus, xhigh), which writes them while the workers build in parallel and verifies the work against them after, and consults the advisor subagent (Fable), a read-only reviewer, at fixed checkpoints. It survives usage limits: it keeps a handover file, arms a watchdog, and resumes the run itself after the limit resets. Use when the user says "agent-team", "/agent-team", or asks for something to be done "by the agent team", or to resume an agent-team run from its handover file.
 ---
 
 # agent-team
@@ -12,9 +12,7 @@ whole files, edit code or fetch docs yourself when a subagent can do it.
 
 1. If a session-effort tool is available (`set_session_effort`), set this session to
    `high`. Otherwise tell the user to set effort to high for this session and continue.
-2. Confirm the Advisor tool is available. If it is not, say so once and carry on
-   without it.
-3. For a task with more than one round of delegation, start the handover file and
+2. For a task with more than one round of delegation, start the handover file and
    arm the usage-limit watchdog (see [Usage limits](#usage-limits)).
 
 Invoked as `/agent-team resume [handover path]`: skip planning and follow
@@ -28,10 +26,11 @@ Invoked as `/agent-team resume [handover path]`: skip planning and follow
 | Make a scoped change and run its tests | `agent-team:worker` | widen scope, commit, push, edit the tester's tests |
 | Authoritative docs, API references, specs, changelogs | `agent-team:researcher` | edit code |
 | Turn the goals into tests that must pass (while the workers build); verify the work against them (after) | `agent-team:tester` (Opus, `xhigh`) | edit production code, weaken a test to make it pass |
+| Review the plan, a stuck run, the finished work or a disputed test, at the [checkpoints](#advisor-checkpoints) | `agent-team:advisor` (Fable, `high`) | edit, or run anything that writes |
 
-The four subagents come with this plugin, so their names carry its prefix: pass
+The five subagents come with this plugin, so their names carry its prefix: pass
 `agent-team:explorer` and so on as the subagent type. The rest of this file calls them
-the explorer, worker, researcher and tester.
+the explorer, worker, researcher, tester and advisor.
 
 Give each subagent one job with exact inputs: files, expected behaviour, test
 command, or the question to answer. Run independent jobs in parallel. Do not
@@ -68,13 +67,12 @@ docs-only, research, or config with no testable behaviour, and say why.
 3. **Verify.** When every worker has reported, run the `tester` in verify mode. It reruns everything, checks the test
    files weren't weakened (a tamper check), checks the goals are still covered, and
    diagnoses each failure: code wrong, test wrong, or goal ambiguous.
-4. **Resolve.** Subagents can't message each other or call the advisor, so you
-   mediate:
+4. **Resolve.** Subagents can't message each other, so you mediate:
    - **Code wrong:** send the tester's diagnosis to the worker that owns that code
      (continue it with `SendMessage`), then verify again. Fixes in different areas run
      in parallel.
    - **Test wrong**, or the worker disputes a test: put both positions to the advisor
-     (checkpoint 4) and decide. If the test changes, the tester makes the change, and
+     (checkpoint 4), then decide. If the test changes, the tester makes the change, and
      you record why.
    - **Goal ambiguous:** ask the user.
    - **The cap:** after two rounds on the same failure, stop and bring both positions to
@@ -90,14 +88,51 @@ verify steps only. Routine test runs during the build are the worker's.
 
 ## Advisor checkpoints
 
-Consult the advisor:
+Consult the advisor (`agent-team:advisor`):
 
 1. before committing to a large plan (more than a few files, or a design choice),
-2. when the same error repeats after a fix attempt,
+2. when stuck (the same error repeats after a fix attempt), or before changing approach,
 3. before calling a long task done,
 4. when the tester and the worker disagree about a failing test.
 
 State what the advisor said and what you changed because of it.
+
+### What to send it
+
+The advisor sees only the brief you send and the repo, never this conversation. Every
+brief must stand alone. Pass the evidence itself (raw output, diffs, paths), not a
+summary of it, because it can only weigh what it sees. Put your own reading (hypothesis,
+assumptions, the option you favour) under its own label, apart from the evidence. Point
+it at files and the base ref instead of pasting whole files; it reads them itself.
+
+Every brief has:
+
+- the user's request, verbatim, with the goals and acceptance criteria;
+- the plan and the pinned interfaces, as they stand;
+- the repo path, the branch and the base ref, so it can run `git status` and `git diff`
+  itself;
+- the checkpoint number and the one question you want answered.
+
+Then, by checkpoint:
+
+1. **Plan:** the files and areas it touches and who builds each, the explorer's and
+   researcher's findings it rests on (with `path:line` and sources), the alternatives
+   you rejected and why, and your assumptions.
+2. **Stuck:** the error output verbatim, each attempt in order with its result, your
+   current hypothesis, and the new approach if you're changing course.
+3. **Done:** the tester's verify-mode report verbatim (results, tamper check, coverage
+   of goals), the files changed, with new files listed apart (nothing is committed yet,
+   so `git diff` doesn't show them), every test that changed and why, and anything left
+   undone or accepted as an exception.
+4. **Dispute:** the test (`file:test name`), the goal it checks, its failing output
+   verbatim, the tester's diagnosis and the worker's objection in their own words, and
+   the code involved (`path:line`).
+
+Run it in the foreground and wait for its verdict before acting on that checkpoint.
+Follow the advice unless you have evidence against it (a test run, the code saying
+otherwise). Then don't just set it aside: send it that evidence once (continue it with
+`SendMessage`) and ask which fact decides it. The advisor runs on Fable, the most
+expensive model on the team, so call it at the checkpoints only.
 
 ## Usage limits
 
@@ -113,7 +148,8 @@ can't act until it resets. Anything that wakes the run must be armed **before** 
 1. **Handover file.** Keep `agent-team-handover.md` in the scratchpad (or the task's
    directory) current: the goal and plan, each delegated job (role, agent ID,
    inputs, state: done / running / interrupted / not started), the contract tests and
-   their last verify result, advisor notes, the cron job IDs, and the next step. Update
+   their last verify result, each advisor checkpoint (its agent ID, the brief, the
+   verdict and what you changed because of it), the cron job IDs, and the next step. Update
    it after each subagent report, before each long job and at each checkpoint. A
    resume must work from this file alone.
 2. **Watchdog.** Call `CronCreate` with `cron: "7,27,47 * * * *"`, `recurring: true` and
