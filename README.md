@@ -37,8 +37,9 @@ defaults. Turn one on by setting `skills/agent-team/presets/active.json` to
 `{"preset": "<name>"}` — or name it in the message that starts a run, which wins. Set
 `active.json` to `{"preset": null}` to go back to the defaults.
 
-One preset ships with the plugin: `glm-53-opencode`, which puts every role on
-`opencode-go/glm-5.3` through the opencode provider.
+One preset ships with the plugin: `glm-53-opencode`, which puts the four code roles
+(explorer, worker, researcher, tester) on `opencode-go/glm-5.3` through the opencode
+provider; the advisor intentionally stays on Fable.
 
 ## Install
 
