@@ -1,0 +1,12 @@
+{
+  "name": "claude-default",
+  "description": "The team's Claude defaults: Opus for the four working roles, Fable for the advisor.",
+  "roles": {
+    "explorer": {"model": "opus", "effort": "medium"},
+    "worker": {"model": "opus", "effort": "medium"},
+    "researcher": {"model": "opus", "effort": "medium"},
+    "tester": {"model": "opus", "effort": "xhigh"},
+    "advisor": {"model": "fable", "effort": "high"}
+  },
+  "notes": "These are the agents' frontmatter defaults captured as a preset; no 1M-context variant applies here."
+}
