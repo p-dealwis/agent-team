@@ -29,6 +29,17 @@ It is a Claude Code plugin, and the repo is also its own one-plugin marketplace.
 Inside a session the subagents are named `agent-team:explorer`, `agent-team:worker`,
 `agent-team:researcher`, `agent-team:tester` and `agent-team:advisor`.
 
+## Presets
+
+A preset is a small JSON file in `skills/agent-team/presets/` that overrides the model
+and effort each subagent runs on, per role; roles it leaves out keep their frontmatter
+defaults. Turn one on by setting `skills/agent-team/presets/active.json` to
+`{"preset": "<name>"}` — or name it in the message that starts a run, which wins. Set
+`active.json` to `{"preset": null}` to go back to the defaults.
+
+One preset ships with the plugin: `glm-53-opencode`, which puts every role on
+`opencode-go/glm-5.3` through the opencode provider.
+
 ## Install
 
 In Claude Code:
