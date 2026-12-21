@@ -39,8 +39,9 @@ defaults. Turn one on by setting `skills/agent-team/presets/active.json` to
 
 Two presets ship with the plugin:
 
-- `glm-zai` — the four code roles (explorer, worker, researcher, tester) on `glm-5.4`
-  through z.ai; the advisor intentionally stays on Fable.
+- `glm-zai` — the code roles on GLM through z.ai: `glm-5.3-flash` for the explorer and
+  worker, `glm-5.4` for the researcher and tester; the advisor intentionally stays on
+  Fable.
 - `claude-default` — the team's existing Claude models: Opus for the four working roles,
   Fable for the advisor.
 
