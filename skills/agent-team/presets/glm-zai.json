@@ -1,0 +1,12 @@
+{
+  "name": "glm-zai",
+  "description": "The four code roles on GLM 5.4 through z.ai; the advisor stays on Fable.",
+  "roles": {
+    "explorer": {"model": "glm-5.4", "effort": "medium"},
+    "worker": {"model": "glm-5.4", "effort": "medium"},
+    "researcher": {"model": "glm-5.4", "effort": "medium"},
+    "tester": {"model": "glm-5.4", "effort": "xhigh"},
+    "advisor": {"model": "fable", "effort": "high"}
+  },
+  "notes": "Bare glm-* names route to z.ai. The advisor intentionally stays on Fable."
+}

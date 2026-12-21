@@ -39,13 +39,12 @@ defaults. Turn one on by setting `skills/agent-team/presets/active.json` to
 
 Two presets ship with the plugin:
 
-- `glm-53-opencode` — the four code roles (explorer, worker, researcher, tester) on
-  `opencode-go/glm-5.3` through the opencode provider; the advisor intentionally stays
-  on Fable.
+- `glm-zai` — the four code roles (explorer, worker, researcher, tester) on `glm-5.4`
+  through z.ai; the advisor intentionally stays on Fable.
 - `claude-default` — the team's existing Claude models: Opus for the four working roles,
   Fable for the advisor.
 
-`glm-53-opencode` is the active default (`presets/active.json`).
+`glm-zai` is the active default (`presets/active.json`).
 
 ## Install
 
