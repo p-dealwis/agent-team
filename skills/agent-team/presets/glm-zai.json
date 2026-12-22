@@ -1,0 +1,12 @@
+{
+  "name": "glm-zai",
+  "description": "The code roles on GLM through z.ai: Flash for the explorer, GLM 5.4 for the worker, researcher and tester; the advisor stays on Fable.",
+  "roles": {
+    "explorer": {"model": "glm-5.3-flash[1m]", "effort": "medium"},
+    "worker": {"model": "glm-5.4[1m]", "effort": "medium"},
+    "researcher": {"model": "glm-5.4[1m]", "effort": "high"},
+    "tester": {"model": "glm-5.4[1m]", "effort": "high"},
+    "advisor": {"model": "fable", "effort": "high"}
+  },
+  "notes": "Use the [1m] model ids Z.ai recommends for Claude Code (1M context). claude-code-router must pass the [1m] suffix through to the API unchanged. Bare glm-* names without [1m] route to z.ai with the default window. The advisor intentionally stays on Fable. On GLM 5.4, z.ai maps xhigh/max effort to max reasoning; keep the tester at high to avoid marathon thinking loops across write and verify."
+}

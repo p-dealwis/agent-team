@@ -41,15 +41,24 @@ These presets ship with the plugin:
 
 | Preset | Use |
 | --- | --- |
-| `glm-53-opencode` | The four code roles on `opencode-go/glm-5.3` through the opencode provider; the advisor stays on Fable. |
+| `glm-zai` | GLM through z.ai with `[1m]` ids: Flash for explorer, 5.4 for worker/researcher/tester (`high` on tester); Fable advisor. See setup notes below. |
 | `claude-low` | Cheaper Claude run: Sonnet for explorer, worker, and researcher; Opus for tester at `high`; Fable for advisor. |
 | `claude-medium` | **Recommended** balanced Claude stack: Sonnet for explorer and researcher; Opus for worker and tester (`xhigh`); Fable for advisor. |
 | `claude-high` | Full Opus on all four working roles (tester at `xhigh`); Fable for advisor. |
 | `claude-default` | Same models as `claude-high` — the agents' frontmatter defaults captured as a preset. |
 
+**`glm-zai` setup:** the code roles use Z.ai's `[1m]` model ids for Claude Code:
+`glm-5.3-flash[1m]` for the explorer, `glm-5.4[1m]` for the worker, researcher and
+tester (tester at `high` effort, not `xhigh`, to avoid GLM marathon-thinking loops);
+the advisor intentionally stays on Fable. `claude-code-router` must pass the `[1m]`
+suffix through to the API unchanged. For the full 1M context window instead of Claude
+Code's 400K auto-compact default, set `"autoCompactWindow": 1000000` in
+`~/.claude/settings.json` or `export CLAUDE_CODE_AUTO_COMPACT_WINDOW=1000000` before
+starting Claude Code.
+
 Name a preset in the message that starts a run, or set `active.json` to
-`{"preset": "claude-medium"}` (or another name). `glm-53-opencode` is the active
-default in the repo (`presets/active.json`).
+`{"preset": "claude-medium"}` (or another name). `glm-zai` is the active default in
+the repo (`presets/active.json`).
 
 ## Install
 
