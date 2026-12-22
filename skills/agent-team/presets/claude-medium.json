@@ -1,0 +1,12 @@
+{
+  "name": "claude-medium",
+  "description": "Balanced Claude stack: Sonnet for exploration and research; Opus for implementation and testing; Fable for the advisor.",
+  "roles": {
+    "explorer": {"model": "sonnet", "effort": "medium"},
+    "worker": {"model": "opus", "effort": "medium"},
+    "researcher": {"model": "sonnet", "effort": "medium"},
+    "tester": {"model": "opus", "effort": "xhigh"},
+    "advisor": {"model": "fable", "effort": "high"}
+  },
+  "notes": "Recommended default for most Claude runs: Opus where edits and tests matter, Sonnet for read-heavy work."
+}
