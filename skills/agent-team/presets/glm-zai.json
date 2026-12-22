@@ -8,8 +8,5 @@
     "tester": {"model": "glm-5.4[1m]", "effort": "high"},
     "advisor": {"model": "fable", "effort": "high"}
   },
-  "environment": {
-    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "1000000"
-  },
   "notes": "Use the [1m] model ids Z.ai recommends for Claude Code (1M context). claude-code-router must pass the [1m] suffix through to the API unchanged. Bare glm-* names without [1m] route to z.ai with the default window. The advisor intentionally stays on Fable. On GLM 5.4, z.ai maps xhigh/max effort to max reasoning; keep the tester at high to avoid marathon thinking loops across write and verify."
 }

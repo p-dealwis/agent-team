@@ -33,11 +33,9 @@ Inside a session the subagents are named `agent-team:explorer`, `agent-team:work
 
 A preset is a small JSON file in `skills/agent-team/presets/` that overrides the model
 and effort each subagent runs on, per role; roles it leaves out keep their frontmatter
-defaults. A preset may also include an `environment` object (name → value strings) for
-Claude Code variables the coordinator should confirm at setup. Turn one on by setting
-`skills/agent-team/presets/active.json` to `{"preset": "<name>"}` — or name it in the
-message that starts a run, which wins. Set `active.json` to `{"preset": null}` to go
-back to the defaults.
+defaults. Turn one on by setting `skills/agent-team/presets/active.json` to
+`{"preset": "<name>"}` — or name it in the message that starts a run, which wins. Set
+`active.json` to `{"preset": null}` to go back to the defaults.
 
 Two presets ship with the plugin:
 
@@ -45,13 +43,10 @@ Two presets ship with the plugin:
   Code: `glm-5.3-flash[1m]` for the explorer, `glm-5.4[1m]` for the worker, researcher
   and tester (tester at `high` effort, not `xhigh`, to avoid GLM marathon-thinking
   loops); the advisor intentionally stays on Fable. `claude-code-router` must pass the
-  `[1m]` suffix through to the API unchanged. The preset sets
-  `CLAUDE_CODE_AUTO_COMPACT_WINDOW` to `1000000` so auto-compact matches the 1M context
-  window — export it before Claude Code starts, for example:
-
-  ```bash
-  export CLAUDE_CODE_AUTO_COMPACT_WINDOW=1000000
-  ```
+  `[1m]` suffix through to the API unchanged. For the full 1M context window instead of
+  Claude Code's 400K auto-compact default, set `"autoCompactWindow": 1000000` in
+  `~/.claude/settings.json` or `export CLAUDE_CODE_AUTO_COMPACT_WINDOW=1000000` before
+  starting Claude Code.
 
 - `claude-default` — the team's existing Claude models: Opus for the four working roles,
   Fable for the advisor.

@@ -27,13 +27,8 @@ and pass each subagent its `model` and `effort` explicitly when you spawn it. Pa
 model ids exactly as written in the preset, including any suffix such as `[1m]` in
 `glm-5.4[1m]` — that bracketed part is part of the id, not a separate option. A
 preset named in the message beats `active.json`. A role missing from the preset
-keeps its defaults. If a preset includes an `environment` object, check once at setup
-that those variables are set in the Claude Code process (for example
-`CLAUDE_CODE_AUTO_COMPACT_WINDOW` for a 1M auto-compact window with the `glm-zai`
-preset). If any are missing, tell the user the exact names and values from the
-preset and continue once they are set or they accept the default window. If a model
-id fails to load in this Claude Code install, say so plainly for that role and spawn
-it on its default model rather than stopping the run.
+keeps its defaults. If a model id fails to load in this Claude Code install, say so
+plainly for that role and spawn it on its default model rather than stopping the run.
 
 ## Roles
 
