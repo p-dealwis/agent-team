@@ -1,0 +1,12 @@
+{
+  "name": "claude-high",
+  "description": "Full Opus tier: all working roles on Opus; Fable for the advisor.",
+  "roles": {
+    "explorer": {"model": "opus", "effort": "medium"},
+    "worker": {"model": "opus", "effort": "medium"},
+    "researcher": {"model": "opus", "effort": "medium"},
+    "tester": {"model": "opus", "effort": "xhigh"},
+    "advisor": {"model": "fable", "effort": "high"}
+  },
+  "notes": "Same model mix as claude-default; pick this name when you want the highest Claude tier explicitly."
+}

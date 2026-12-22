@@ -1,0 +1,12 @@
+{
+  "name": "claude-low",
+  "description": "Leaner Claude stack: Sonnet for exploration, research, and implementation; Opus for testing at high effort; Fable for the advisor.",
+  "roles": {
+    "explorer": {"model": "sonnet", "effort": "medium"},
+    "worker": {"model": "sonnet", "effort": "high"},
+    "researcher": {"model": "sonnet", "effort": "medium"},
+    "tester": {"model": "opus", "effort": "high"},
+    "advisor": {"model": "fable", "effort": "high"}
+  },
+  "notes": "Use when you want a cheaper run and can trade some depth on read and build for Opus on the test pass."
+}

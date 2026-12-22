@@ -37,15 +37,19 @@ defaults. Turn one on by setting `skills/agent-team/presets/active.json` to
 `{"preset": "<name>"}` — or name it in the message that starts a run, which wins. Set
 `active.json` to `{"preset": null}` to go back to the defaults.
 
-Two presets ship with the plugin:
+These presets ship with the plugin:
 
-- `glm-53-opencode` — the four code roles (explorer, worker, researcher, tester) on
-  `opencode-go/glm-5.3` through the opencode provider; the advisor intentionally stays
-  on Fable.
-- `claude-default` — the team's existing Claude models: Opus for the four working roles,
-  Fable for the advisor.
+| Preset | Use |
+| --- | --- |
+| `glm-53-opencode` | The four code roles on `opencode-go/glm-5.3` through the opencode provider; the advisor stays on Fable. |
+| `claude-low` | Cheaper Claude run: Sonnet for explorer, worker, and researcher; Opus for tester at `high`; Fable for advisor. |
+| `claude-medium` | **Recommended** balanced Claude stack: Sonnet for explorer and researcher; Opus for worker and tester (`xhigh`); Fable for advisor. |
+| `claude-high` | Full Opus on all four working roles (tester at `xhigh`); Fable for advisor. |
+| `claude-default` | Same models as `claude-high` — the agents' frontmatter defaults captured as a preset. |
 
-`glm-53-opencode` is the active default (`presets/active.json`).
+Name a preset in the message that starts a run, or set `active.json` to
+`{"preset": "claude-medium"}` (or another name). `glm-53-opencode` is the active
+default in the repo (`presets/active.json`).
 
 ## Install
 
