@@ -39,13 +39,19 @@ defaults. Turn one on by setting `skills/agent-team/presets/active.json` to
 
 Two presets ship with the plugin:
 
-- `glm-53-opencode` — the four code roles (explorer, worker, researcher, tester) on
-  `opencode-go/glm-5.3` through the opencode provider; the advisor intentionally stays
-  on Fable.
+- `glm-zai` — the code roles on GLM through z.ai with Z.ai's `[1m]` model ids for Claude
+  Code: `glm-5.3-flash[1m]` for the explorer, `glm-5.4[1m]` for the worker, researcher
+  and tester (tester at `high` effort, not `xhigh`, to avoid GLM marathon-thinking
+  loops); the advisor intentionally stays on Fable. `claude-code-router` must pass the
+  `[1m]` suffix through to the API unchanged. For the full 1M context window instead of
+  Claude Code's 400K auto-compact default, set `"autoCompactWindow": 1000000` in
+  `~/.claude/settings.json` or `export CLAUDE_CODE_AUTO_COMPACT_WINDOW=1000000` before
+  starting Claude Code.
+
 - `claude-default` — the team's existing Claude models: Opus for the four working roles,
   Fable for the advisor.
 
-`glm-53-opencode` is the active default (`presets/active.json`).
+`glm-zai` is the active default (`presets/active.json`).
 
 ## Install
 

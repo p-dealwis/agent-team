@@ -23,7 +23,9 @@ Invoked as `/agent-team resume [handover path]`: skip planning and follow
 The subagents default to the models and efforts in their frontmatter. When the
 message that starts a run names a preset, or `${CLAUDE_SKILL_DIR}/presets/active.json`
 holds a non-null `preset`, read that preset (`${CLAUDE_SKILL_DIR}/presets/<name>.json`)
-and pass each subagent its `model` and `effort` explicitly when you spawn it. A
+and pass each subagent its `model` and `effort` explicitly when you spawn it. Pass
+model ids exactly as written in the preset, including any suffix such as `[1m]` in
+`glm-5.4[1m]` — that bracketed part is part of the id, not a separate option. A
 preset named in the message beats `active.json`. A role missing from the preset
 keeps its defaults. If a model id fails to load in this Claude Code install, say so
 plainly for that role and spawn it on its default model rather than stopping the run.
